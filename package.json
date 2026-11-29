@@ -24,7 +24,6 @@
   "aiAgentSkill": "skills/agent-rules/SKILL.md",
   "files": [
     "skills/agent-rules/",
-    "scripts/",
     "LICENSE-MIT",
     "LICENSE-CC-BY-SA-4.0",
     "README.md"
