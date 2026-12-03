@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # The generated root AGENTS.md carries a "**Changelog:**" entry under Always Do
 # (checkpoint AG-32). It names only what the tree shows: the changelog file and
 # its format, a changelog.d/ fragment directory and its README, or a

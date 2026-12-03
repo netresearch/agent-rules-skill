@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Verify that commands documented in AGENTS.md actually work
 # This prevents "command rot" - documented commands that no longer exist
 # Requires: Bash 4.0+ (for associative arrays)

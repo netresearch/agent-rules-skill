@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # verify-commands.sh times each smoke test with the wall clock. When the clock
 # steps back during a run, the measured duration is negative; the script must
 # still report the command and finish, not exit without a word.

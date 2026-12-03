@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # verify-commands.sh finds the same commands whatever form the project path
 # takes (relative, absolute, the project root, also with CDPATH set), writes
 # its sidecar and the --update-verified date into the project, reports input

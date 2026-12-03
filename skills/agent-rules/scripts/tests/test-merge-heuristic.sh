@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # The "Merging PRs" heuristic in a generated AGENTS.md is guessed from git
 # history. When the repository's settings are known, the advice never names a
 # merge method they do not allow, and when they allow exactly one, that one is

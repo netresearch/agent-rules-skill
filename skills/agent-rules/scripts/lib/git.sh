@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # Git in the analysed project. The scripts read a project they did not write,
 # and that project's .git/config can name commands git runs: core.fsmonitor

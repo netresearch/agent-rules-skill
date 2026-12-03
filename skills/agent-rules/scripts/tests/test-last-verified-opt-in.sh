@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # verify-commands.sh checks AGENTS.md; it changes the file only when asked.
 # A plain run leaves AGENTS.md byte for byte as it was, so running the check
 # (in CI, as a local gate) never leaves a modified file behind. With

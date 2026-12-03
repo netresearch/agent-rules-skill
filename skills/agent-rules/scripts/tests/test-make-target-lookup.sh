@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # verify-commands.sh looks up documented `make <target>` commands by reading the
 # makefile and the files it includes. It does not run make for that: even
 # `make -n` expands $(shell ...) while it parses, so checking whether a target

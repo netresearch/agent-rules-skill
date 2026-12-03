@@ -1,12 +1,12 @@
 {
     "name": "netresearch/agent-rules-skill",
-    "description": "Netresearch AI skill for generating AGENTS.md, copilot-instructions.md, and other agent rule files",
+    "description": "Lufox AI skill for generating AGENTS.md, copilot-instructions.md, and other agent rule files",
     "type": "ai-agent-skill",
     "license": "(MIT AND CC-BY-SA-4.0)",
     "authors": [
         {
-            "name": "Netresearch DTT GmbH",
-            "homepage": "https://www.netresearch.de/",
+            "name": "Lufox Digital GmbH",
+            "homepage": "https://www.lufox.de/",
             "role": "Manufacturer"
         }
     ],

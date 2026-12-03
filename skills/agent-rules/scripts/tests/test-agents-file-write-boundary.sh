@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # generate-agents.sh writes AGENTS.md files inside the project only. A symlink
 # at a root or scoped AGENTS.md counts as an existing file (kept without
 # --force, like a regular one), and --force or --update replaces the link with

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Regression test for the GEMINI.md write boundary (issues #102, #103) and
 # the removal of CLAUDE.md (AGENTS.md is the only instruction file).
 #
