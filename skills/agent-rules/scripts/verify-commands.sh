@@ -205,7 +205,7 @@ is_safe_command() {
         # Container tools (read-only / informational subcommands only)
         docker podman
         # Linters and formatters
-        eslint prettier phpcs phpcbf phpstan psalm rector black flake8 mypy ruff shellcheck
+        eslint prettier phpcs phpcbf phpstan psalm rector black flake8 mypy ty ruff shellcheck
         # Documentation / misc
         # curl/wget are deliberately absent: fetching a URL is not a way to
         # verify that a documented build command works, and they are the two

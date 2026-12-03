@@ -5,6 +5,11 @@
 # (linters, formatters, type checkers, etc.)
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source-path=SCRIPTDIR
+# shellcheck disable=SC1091  # pre-commit runs shellcheck without -x
+source "$SCRIPT_DIR/lib/python-tools.sh"
+
 PROJECT_DIR="${1:-.}"
 cd "$PROJECT_DIR"
 
@@ -395,6 +400,7 @@ done
 [ -f "tsconfig.json" ] && TOOLS+=("typescript")
 { [ -f "ruff.toml" ] || grep -q '\[tool.ruff\]' pyproject.toml 2>/dev/null; } && TOOLS+=("ruff")
 { [ -f "mypy.ini" ] || [ -f ".mypy.ini" ] || grep -q '\[tool.mypy\]' pyproject.toml 2>/dev/null || grep -q '\[mypy\]' setup.cfg 2>/dev/null; } && TOOLS+=("mypy")
+if python_ty_configured .; then TOOLS+=("ty"); fi
 grep -q '\[tool.black\]' pyproject.toml 2>/dev/null && TOOLS+=("black")
 for f in .php-cs-fixer.php .php-cs-fixer.dist.php .php_cs .php_cs.dist; do
     [ -f "$f" ] && TOOLS+=("php-cs-fixer") && break

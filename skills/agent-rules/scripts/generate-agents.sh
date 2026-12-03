@@ -2446,14 +2446,18 @@ else
                 scope_vars[TYPECHECK_CMD]=$(echo "$COMMANDS" | jq -r '.typecheck // empty')
                 scope_vars[BUILD_CMD]=$(echo "$COMMANDS" | jq -r '.build // empty')
 
-                # Set ruff/mypy-aware defaults
+                # Set ruff/mypy/ty-aware defaults; ty wins when it is configured
+                PY_TYPECHECK="mypy ."
+                if echo "$PROJECT_INFO" | jq -e '.quality_tools | index("ty")' >/dev/null; then
+                    PY_TYPECHECK="ty check"
+                fi
                 case "$BUILD_TOOL" in
                     "poetry")
                         [ -z "${scope_vars[INSTALL_CMD]}" ] && scope_vars[INSTALL_CMD]="poetry install"
                         [ -z "${scope_vars[LINT_CMD]}" ] && scope_vars[LINT_CMD]="poetry run ruff check ."
                         [ -z "${scope_vars[FORMAT_CMD]}" ] && scope_vars[FORMAT_CMD]="poetry run ruff format ."
                         [ -z "${scope_vars[TEST_CMD]}" ] && scope_vars[TEST_CMD]="poetry run pytest"
-                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="poetry run mypy ."
+                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="poetry run $PY_TYPECHECK"
                         scope_vars[VENV_CMD]="poetry shell"
                         ;;
                     "uv")
@@ -2461,7 +2465,7 @@ else
                         [ -z "${scope_vars[LINT_CMD]}" ] && scope_vars[LINT_CMD]="uv run ruff check ."
                         [ -z "${scope_vars[FORMAT_CMD]}" ] && scope_vars[FORMAT_CMD]="uv run ruff format ."
                         [ -z "${scope_vars[TEST_CMD]}" ] && scope_vars[TEST_CMD]="uv run pytest"
-                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="uv run mypy ."
+                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="uv run $PY_TYPECHECK"
                         scope_vars[VENV_CMD]="Managed by uv (auto-creates .venv)"
                         ;;
                     "hatch")
@@ -2476,7 +2480,7 @@ else
                         [ -z "${scope_vars[LINT_CMD]}" ] && scope_vars[LINT_CMD]="ruff check ."
                         [ -z "${scope_vars[FORMAT_CMD]}" ] && scope_vars[FORMAT_CMD]="ruff format ."
                         [ -z "${scope_vars[TEST_CMD]}" ] && scope_vars[TEST_CMD]="pytest"
-                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="mypy ."
+                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="$PY_TYPECHECK"
                         scope_vars[VENV_CMD]="python -m venv .venv && source .venv/bin/activate"
                         ;;
                 esac
@@ -2495,8 +2499,16 @@ else
                     scope_vars[RUFF_CHECK_LINE]="| \`${scope_vars[LINT_CMD]}\` | Lint (ruff) | ~5s |"
                 [ -n "${scope_vars[FORMAT_CMD]:-}" ] && \
                     scope_vars[RUFF_FORMAT_LINE]="| \`${scope_vars[FORMAT_CMD]} --check\` | Format check | ~3s |"
+                # The label names the checker the command actually runs
+                case "${scope_vars[TYPECHECK_CMD]:-}" in
+                    "ty check"*|*" ty check"*) PY_TYPECHECK_LABEL="Type check (ty)" ;;
+                    *mypy*) PY_TYPECHECK_LABEL="Type check (mypy)" ;;
+                    *) PY_TYPECHECK_LABEL="Type check" ;;
+                esac
                 [ -n "${scope_vars[TYPECHECK_CMD]:-}" ] && \
-                    scope_vars[MYPY_LINE]="| \`${scope_vars[TYPECHECK_CMD]}\` | Type check (mypy) | ~15s |"
+                    scope_vars[MYPY_LINE]="| \`${scope_vars[TYPECHECK_CMD]}\` | $PY_TYPECHECK_LABEL | ~15s |"
+                [ -n "${scope_vars[TYPECHECK_CMD]:-}" ] && \
+                    scope_vars[TYPECHECK_CHECKLIST_LINE]="- [ ] \`${scope_vars[TYPECHECK_CMD]}\` passes (no type errors)"
                 [ -n "${scope_vars[TEST_CMD]:-}" ] && \
                     scope_vars[PYTEST_LINE]="| \`${scope_vars[TEST_CMD]}\` | Run tests | ~30s |"
                 [ -n "${scope_vars[TEST_CMD]:-}" ] && \

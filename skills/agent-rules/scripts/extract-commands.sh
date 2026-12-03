@@ -9,6 +9,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091  # the pre-commit hook runs shellcheck without
 # -x, so it cannot follow this source no matter how the path is written.
 source "$SCRIPT_DIR/lib/config-root.sh"
+# shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/python-tools.sh"
 
 PROJECT_DIR="${1:-.}"
 cd "$PROJECT_DIR"
@@ -266,6 +268,11 @@ extract_from_pyproject() {
     # Check for mypy
     if grep -q 'mypy' pyproject.toml; then
         TYPECHECK_CMD="mypy ."
+    fi
+
+    # Check for ty; it wins over mypy when a project configures both
+    if python_ty_configured .; then
+        TYPECHECK_CMD="ty check"
     fi
 
     # Check for pytest

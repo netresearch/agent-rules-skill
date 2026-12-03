@@ -85,7 +85,7 @@ Root: `assets/root-thin.md` (default) or `root-verbose.md`. Scoped: `assets/scop
 
 ## Supported Projects
 
-Go, PHP (Composer/Laravel/Symfony/TYPO3/Oro), TypeScript (React/Next/Vue/Node), Python (pip/poetry/ruff/mypy), skill repos, hybrid.
+Go, PHP (Composer/Laravel/Symfony/TYPO3/Oro), TypeScript (React/Next/Vue/Node), Python (pip/poetry/ruff/mypy/ty), skill repos, hybrid.
 
 ## See Also
 
