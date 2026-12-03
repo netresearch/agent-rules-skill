@@ -21,7 +21,7 @@
 ## Setup & environment
 - **Plugin manifest**: `.claude-plugin/plugin.json` (name, version, skills array, author URL)
 - **Skills**: `skills/<name>/SKILL.md` — one per domain
-- **Licensing**: Split MIT (code) + CC-BY-SA-4.0 (content) — entity: `Netresearch DTT GmbH`
+- **Licensing**: Split MIT (code) + CC-BY-SA-4.0 (content) — entity: `Lufox Digital GmbH`
 - **CI**: Reusable workflows from `netresearch/skill-repo-skill` (`validate.yml`, `auto-merge-deps.yml`)
 <!-- AGENTS-GENERATED:END setup -->
 
@@ -78,7 +78,7 @@ LICENSE-CC-BY-SA-4.0     → CC-BY-SA-4.0 for content
 - Wrap auto-generated sections in `<!-- AGENTS-GENERATED:START name -->` / `<!-- AGENTS-GENERATED:END name -->`
 
 ### Licensing
-- Entity name: **Netresearch DTT GmbH** (never "Netresearch GmbH & Co. KG")
+- Entity name: **Lufox Digital GmbH** (never "Netresearch GmbH & Co. KG")
 - Code files (`.sh`, `.py`, `.json`): MIT
 - Content files (`.md`, `.yaml`): CC-BY-SA-4.0
 <!-- AGENTS-GENERATED:END code-style -->
@@ -116,7 +116,7 @@ LICENSE-CC-BY-SA-4.0     → CC-BY-SA-4.0 for content
 - [ ] Templates use whole-line `{{PLACEHOLDER}}` syntax
 - [ ] Golden samples exist for key patterns
 - [ ] Checkpoints are verifiable (fast, deterministic)
-- [ ] Entity name is "Netresearch DTT GmbH" in all license files
+- [ ] Entity name is "Lufox Digital GmbH" in all license files
 - [ ] No trailing blank lines in YAML files
 <!-- AGENTS-GENERATED:END checklist -->
 

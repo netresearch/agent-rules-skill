@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Generate file map (dir → purpose) for AGENTS.md
 set -euo pipefail
 # shellcheck source-path=SCRIPTDIR

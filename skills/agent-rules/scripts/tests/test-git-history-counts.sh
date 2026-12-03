@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # analyze-git-history.sh counts matches with grep -c. grep prints 0 and exits 1
 # when nothing matches, so a count written as `$(... | grep -c ... || echo 0)`
 # held "0" followed by a second "0", and the arithmetic that read it failed. A

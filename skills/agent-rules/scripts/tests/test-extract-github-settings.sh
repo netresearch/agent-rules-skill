@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # extract-github-settings.sh reports delete_branch_on_merge as the API gives
 # it. GET /repos/{owner}/{repo} returns the key to admins only, so a missing
 # key is null (unknown), never false.

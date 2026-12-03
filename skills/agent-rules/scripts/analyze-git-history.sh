@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # Analyze git history for patterns (commit conventions, branching, releases)
 set -euo pipefail
 # shellcheck source-path=SCRIPTDIR

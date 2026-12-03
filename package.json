@@ -2,9 +2,9 @@
   "name": "@netresearch/agent-rules-skill",
   "version": "0.0.0-source",
   "private": true,
-  "description": "Netresearch AI skill for generating AGENTS.md, copilot-instructions.md, and other agent rule files.",
+  "description": "Lufox AI skill for generating AGENTS.md, copilot-instructions.md, and other agent rule files.",
   "license": "(MIT AND CC-BY-SA-4.0)",
-  "author": "Netresearch DTT GmbH (https://www.netresearch.de/)",
+  "author": "Lufox Digital GmbH (https://www.lufox.de/)",
   "homepage": "https://github.com/netresearch/agent-rules-skill",
   "repository": {
     "type": "git",

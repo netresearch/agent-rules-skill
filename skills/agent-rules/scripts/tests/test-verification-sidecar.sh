@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # verify-commands.sh records its results in .agents/command-verification.json
 # inside the analysed project. The file is valid JSON whatever the documented
 # commands contain, and it is written inside the project only: a symlinked

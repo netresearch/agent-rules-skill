@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 # The scripts read the analysed project's history and file list with git. The
 # project's .git/config is input like any other file, so a command it names in
 # core.fsmonitor, a hook or the signature program does not run. lib/git.sh
