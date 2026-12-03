@@ -1,0 +1,7 @@
+# The FastAPI example under skills/agent-rules/references/examples/ is sample
+# input for the AGENTS.md generator. Its dependencies are declared in its own
+# pyproject.toml but not installed where `uvx ty check` runs (no virtual
+# environment), so their imports cannot resolve there. "fastapi.**" also
+# covers submodules such as fastapi.middleware.cors.
+[analysis]
+allowed-unresolved-imports = ["fastapi.**", "pydantic", "pydantic_settings", "uvicorn"]

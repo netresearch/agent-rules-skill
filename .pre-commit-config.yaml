@@ -61,3 +61,12 @@ repos:
     rev: v0.11.0.1
     hooks:
       - id: shellcheck
+
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty type check (same command as the shared validate workflow)
+        entry: uvx ty check
+        language: system
+        pass_filenames: false
+        types: [python]
