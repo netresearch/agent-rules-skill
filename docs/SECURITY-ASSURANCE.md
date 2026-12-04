@@ -3,7 +3,7 @@
 
 # Security assurance case — agent-rules-skill
 
-This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md). Scanner findings reviewed as false positives are recorded in [SECURITY-AUDIT.md](../SECURITY-AUDIT.md). Components and data flow: [ARCHITECTURE.md](ARCHITECTURE.md).
+This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md). Scanner findings reviewed as false positives are recorded in [SECURITY-AUDIT.md](../SECURITY-AUDIT.md). Components and data flow: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What the repository ships
 
@@ -31,7 +31,7 @@ The skill has no server component and handles no user accounts. It stores no dat
 
 ## Actors and trust boundaries
 
-- **Agent and skill user.** The agent reads `SKILL.md` and the references as instructions. Text in this repository is therefore trusted input to the agent; changes to it go through pull request review like code (see [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md)). `SKILL.md` pre-approves only the skill's own scripts and `git`, `jq`, `grep`, `find`, `Read`, `Glob` and `Grep` (`allowed-tools` in the front matter).
+- **Agent and skill user.** The agent reads `SKILL.md` and the references as instructions. Text in this repository is therefore trusted input to the agent; changes to it go through pull request review like code (see [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md)). `SKILL.md` pre-approves only the skill's own scripts and `git`, `jq`, `grep`, `find`, `Read`, `Glob` and `Grep` (`allowed-tools` in the front matter).
 - **Target project.** The scripts read the project at `PATH`: build files (`Makefile`, `package.json`, `composer.json`, `go.mod`, `pyproject.toml`), CI configuration, documentation and file names. The scripts treat this content as trusted: they are built to document a project the user works on, not to analyse code of unknown origin.
 - **Generated files.** `AGENTS.md` and its scoped copies contain text taken from the target project (commands, paths, rules). An agent that later reads them treats that text as instructions.
 - **GitHub API.** `extract-github-settings.sh` and `extract-github-rulesets.sh` read repository settings, branch protection and rulesets with `gh api` GET requests. They use the user's `gh` login and stop silently when `gh` is missing or not logged in.
@@ -54,7 +54,7 @@ The skill has no server component and handles no user accounts. It stores no dat
 | An error in one step goes unnoticed and a later step works on a partial result | The generator, detector, extractor and verification scripts run with `set -euo pipefail`; `score-agents.sh`, `validate-structure.sh` and the tests run with `set -uo pipefail` and handle failures explicitly | `skills/agent-rules/scripts/*.sh`, `Build/Scripts/check-plugin-version.sh` |
 | A secret is committed | Betterleaks scans every push and pull request to `main` | `.github/workflows/security.yml` |
 | A vulnerable or malicious dependency is added | Dependency review fails on high or critical vulnerabilities in a pull request; Composer Audit fails on known PHP advisories; Renovate proposes updates, including pre-commit hook revisions | `.github/workflows/security.yml`, `renovate.json` |
-| Insecure code or workflow patterns | Opengrep fails its check on the findings the [organisation's static analysis rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast) makes blocking; zizmor reports workflow findings to code scanning; ShellCheck runs on every `*.sh` file at severity `error` in the Skill Validation check | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
+| Insecure code or workflow patterns | Opengrep fails its check on the findings the [organisation's static analysis rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast) makes blocking; zizmor reports workflow findings to code scanning; ShellCheck runs on every `*.sh` file at severity `error` in the Skill Validation check | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
 
 Which of these checks a pull request must pass before it can be merged is set in the branch protection of `main`, not in this repository. On 2026-09-29 the required checks were Skill Validation, Eval Validation, DCO and CodeQL (repository default setup, languages Actions, Go, JavaScript/TypeScript and Python); the jobs of `security.yml` ran on every pull request but were not required. CodeQL does not analyse shell scripts, which make up the executable part of this skill.
 

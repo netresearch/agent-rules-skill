@@ -10,7 +10,7 @@ contract between `retro-skill` (which materializes learnings) and
 
 `retro-skill` owns *what it writes and where*. This document follows it; where
 the two disagree, [retro's destination
-taxonomy](https://github.com/netresearch/retro-skill/blob/main/skills/retro/references/destination-taxonomy.md)
+taxonomy](https://github.com/lufox-digital/retro-skill/blob/main/skills/retro/references/destination-taxonomy.md)
 wins.
 
 ## Where approved learnings go today
@@ -122,7 +122,7 @@ materializes is the de-facto enforcement.
 
 ## See also
 
-- [`retro-skill` destination taxonomy](https://github.com/netresearch/retro-skill/blob/main/skills/retro/references/destination-taxonomy.md) — the authoritative list of destinations and their materialization formats
-- [`retro-skill` patch workflow](https://github.com/netresearch/retro-skill/blob/main/skills/retro/references/patch-workflow.md) — how retro writes them
+- [`retro-skill` destination taxonomy](https://github.com/lufox-digital/retro-skill/blob/main/skills/retro/references/destination-taxonomy.md) — the authoritative list of destinations and their materialization formats
+- [`retro-skill` patch workflow](https://github.com/lufox-digital/retro-skill/blob/main/skills/retro/references/patch-workflow.md) — how retro writes them
 - [`output-structure.md`](output-structure.md) — how AGENTS.md is laid out
 - [`verification-guide.md`](verification-guide.md) — how to validate the resulting AGENTS.md

@@ -8,7 +8,7 @@ compatibility: "Requires bash 4.3+, jq 1.7+, git 2.0+."
 metadata:
   author: Lufox Digital GmbH
   version: "3.17.3"
-  repository: https://github.com/netresearch/agent-rules-skill
+  repository: https://github.com/lufox-digital/agent-rules-skill
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/*) Bash(bash ${CLAUDE_SKILL_DIR}/scripts/*) Bash(git:*) Bash(jq:*) Bash(grep:*) Bash(find:*) Read Glob Grep
 ---
 
@@ -89,5 +89,5 @@ Go, PHP (Composer/Laravel/Symfony/TYPO3/Oro), TypeScript (React/Next/Vue/Node), 
 
 ## See Also
 
-- [`agent-harness-skill`](https://github.com/netresearch/agent-harness-skill) — agent-readiness harness (CI enforcement).
-- [`skill-repo-skill`](https://github.com/netresearch/skill-repo-skill) — skill-repo structure (plugin.json, licensing, releases).
+- [`agent-harness-skill`](https://github.com/lufox-digital/agent-harness-skill) — agent-readiness harness (CI enforcement).
+- [`skill-repo-skill`](https://github.com/lufox-digital/skill-repo-skill) — skill-repo structure (plugin.json, licensing, releases).

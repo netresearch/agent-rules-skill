@@ -5,13 +5,13 @@
   "description": "Lufox AI skill for generating AGENTS.md, copilot-instructions.md, and other agent rule files.",
   "license": "(MIT AND CC-BY-SA-4.0)",
   "author": "Lufox Digital GmbH (https://www.lufox.de/)",
-  "homepage": "https://github.com/netresearch/agent-rules-skill",
+  "homepage": "https://github.com/lufox-digital/agent-rules-skill",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/netresearch/agent-rules-skill.git"
+    "url": "git+https://github.com/lufox-digital/agent-rules-skill.git"
   },
   "bugs": {
-    "url": "https://github.com/netresearch/agent-rules-skill/issues"
+    "url": "https://github.com/lufox-digital/agent-rules-skill/issues"
   },
   "keywords": [
     "ai-agent-skill",
