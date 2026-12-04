@@ -79,11 +79,13 @@ parse_github_actions() {
         # Exclude reusable workflow calls (.github/workflows/) — those often can't be SHA-pinned
         # Strategy: find all uses: lines, exclude reusable workflows, then check if any lack a 40-char hex SHA
         local unpinned_count
+        # A step is usually written `- uses: …`, so the dash is optional. Each grep
+        # can find nothing; under pipefail that would end the script, so the
+        # count tolerates it (grep -c still prints 0).
         unpinned_count=$(echo "$content" \
-            | grep -E '^[[:space:]]*uses:' \
+            | grep -E '^[[:space:]]*(-[[:space:]]+)?uses:' \
             | grep -vE '\.github/workflows/' \
-            | { grep -vE '@[0-9a-f]{40}' || true; } \
-            | wc -l)
+            | grep -cvE '@[0-9a-f]{40}' || true)
         if [[ "$unpinned_count" -gt 0 ]]; then
             pinned_actions=false
         fi
@@ -227,7 +229,7 @@ parse_github_actions() {
 
         # --- Required checks (from workflow names) ---
         local wf_name
-        wf_name=$(echo "$content" | grep -E '^name:' | head -1 | sed 's/^name:[[:space:]]*//')
+        wf_name=$(echo "$content" | grep -E '^name:' | head -1 | sed 's/^name:[[:space:]]*//' || true)
         [[ -n "$wf_name" ]] && collect_unique required_checks "$wf_name"
 
         # --- Linter config references ---
