@@ -3,7 +3,7 @@
 
 # AGENTS.md Generator Skill
 
-Netresearch AI skill for generating and maintaining AGENTS.md files following the [agents.md specification](https://agents.md/).
+Lufox AI skill for generating and maintaining AGENTS.md files following the [agents.md specification](https://agents.md/).
 
 > **What is AGENTS.md?** A context file written **for AI coding agents**, not humans. Human readability is a side effect, not a goal. Adopted by 60,000+ open-source projects. See the [official specification](https://agents.md/) and [best practices from 2,500+ repositories](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/).
 
@@ -35,11 +35,11 @@ This skill implements two complementary standards:
 
 ### Marketplace (Recommended)
 
-Add the [Lufox marketplace](https://github.com/netresearch/claude-code-marketplace) once, then browse and install skills:
+Add the [Lufox marketplace](https://github.com/lufox-digital/claude-code-marketplace) once, then browse and install skills:
 
 ```bash
 # Claude Code
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install agent-rules@netresearch-claude-code-marketplace
 ```
 
@@ -49,7 +49,7 @@ Since Claude Code 2.1.157 a plugin directory under your personal skills director
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/agent-rules-skill.git \
+git clone https://github.com/lufox-digital/agent-rules-skill.git \
   ~/.claude/skills/agent-rules
 ```
 
@@ -60,17 +60,17 @@ It loads as `agent-rules@skills-dir` on the next session. Update with `git -C ~/
 Install with any [Agent Skills](https://agentskills.io)-compatible agent:
 
 ```bash
-npx skills add https://github.com/netresearch/agent-rules-skill --skill agent-rules
+npx skills add https://github.com/lufox-digital/agent-rules-skill --skill agent-rules
 ```
 
 ### Download Release
 
-Download the [latest release](https://github.com/netresearch/agent-rules-skill/releases/latest) and extract to your agent's skills directory.
+Download the [latest release](https://github.com/lufox-digital/agent-rules-skill/releases/latest) and extract to your agent's skills directory.
 
 ### Git Clone
 
 ```bash
-git clone https://github.com/netresearch/agent-rules-skill.git
+git clone https://github.com/lufox-digital/agent-rules-skill.git
 ```
 
 ### Composer (PHP Projects)
@@ -79,7 +79,7 @@ git clone https://github.com/netresearch/agent-rules-skill.git
 composer require netresearch/agent-rules-skill
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/netresearch/composer-agent-skill-plugin).
+Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 ### npm (Node Projects)
 
 ```bash
@@ -88,7 +88,7 @@ npm install --save-dev \
   github:netresearch/agent-rules-skill
 ```
 
-Requires [@netresearch/agent-skill-coordinator](https://github.com/netresearch/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
+Requires [@netresearch/agent-skill-coordinator](https://github.com/lufox-digital/node-agent-skill-coordinator), which discovers the skill in `node_modules` and registers it in `AGENTS.md` via a `postinstall` hook. For pnpm, also allowlist the coordinator's postinstall:
 
 ```json
 {
@@ -155,19 +155,19 @@ Contributions welcome! Please submit PRs for:
 
 ## Governance and policies
 
-This repository follows the organisation-wide policies of `netresearch`:
+This repository follows the organisation-wide policies of `lufox-digital`:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): roles, how changes are decided and disputes resolved, and who controls access to sensitive resources.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): the maintenance work planned and excluded for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which vulnerability, licence and static-analysis findings block a change, the deadlines for the others, and how exceptions are recorded.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): where CI secrets are stored, who can access them, and when they are rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): the accounts with admin, maintain and write access to this repository.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): roles, how changes are decided and disputes resolved, and who controls access to sensitive resources.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): the maintenance work planned and excluded for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): which vulnerability, licence and static-analysis findings block a change, the deadlines for the others, and how exceptions are recorded.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): where CI secrets are stored, who can access them, and when they are rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): the accounts with admin, maintain and write access to this repository.
 
 Checks that run on every pull request to `main` (`.github/workflows/security.yml`):
 
 - Dependency review: fails on a known vulnerability of severity high or critical in a dependency the pull request adds or changes.
 - Composer Audit: fails on a known vulnerability in a Composer dependency.
-- Opengrep: static security analysis of the repository's code; which findings fail the check is set by the [organisation's static analysis rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast).
+- Opengrep: static security analysis of the repository's code; which findings fail the check is set by the [organisation's static analysis rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast).
 - Betterleaks: fails on a committed secret.
 - zizmor: static analysis of the GitHub Actions workflows; findings go to code scanning and do not fail the check.
 
