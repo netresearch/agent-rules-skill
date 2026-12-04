@@ -34,7 +34,8 @@ All tool config lives in `pyproject.toml` -- no `setup.cfg`, `setup.py`, `tox.in
 [build-system]               # Build backend (hatchling, setuptools, flit, pdm)
 [tool.ruff]                  # Linting + formatting (replaces black, isort, flake8, pylint)
 [tool.ruff.lint]             # Lint rule selection
-[tool.mypy]                  # Static type checking
+[tool.mypy]                  # Static type checking (mypy)
+[tool.ty]                    # Static type checking (ty; or a ty.toml file)
 [tool.pytest.ini_options]    # Test configuration
 [tool.coverage]              # Coverage settings
 ```
@@ -63,9 +64,10 @@ All tool config lives in `pyproject.toml` -- no `setup.cfg`, `setup.py`, `tox.in
 - Config in `pyproject.toml` under `[tool.ruff]`
 - Common rule sets: `E` (pycodestyle), `F` (pyflakes), `I` (isort), `UP` (pyupgrade), `B` (bugbear)
 
-### Type hints (mypy)
+### Type hints (mypy or ty)
 - All functions must have type annotations (parameters + return)
-- Use `mypy --strict` or configure strictness in `pyproject.toml`
+- With mypy: `mypy --strict`, or configure strictness in `pyproject.toml` under `[tool.mypy]`
+- With ty (Astral's type checker, an alternative to mypy): `ty check`, configured in `[tool.ty]` or `ty.toml`
 - Modern syntax: `str | None` not `Optional[str]`, `list[int]` not `List[int]`
 - Use `typing.TypeAlias` for complex types
 - Use `Protocol` for structural subtyping (duck typing with types)
@@ -143,7 +145,7 @@ pip install -e ".[dev]"     # Install with dev extras
 ## PR/commit checklist
 - [ ] `ruff check .` passes (no lint errors)
 - [ ] `ruff format --check .` passes (formatting clean)
-- [ ] `mypy .` passes (no type errors)
+{{TYPECHECK_CHECKLIST_LINE}}
 - [ ] `pytest` passes (all tests green)
 - [ ] New public functions have type hints and docstrings
 - [ ] No `# type: ignore` without explanation comment
@@ -160,6 +162,7 @@ pip install -e ".[dev]"     # Install with dev extras
 - Python docs: https://docs.python.org
 - Ruff rules reference: https://docs.astral.sh/ruff/rules/
 - mypy cheat sheet: https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html
+- ty docs: https://docs.astral.sh/ty/
 - pytest docs: https://docs.pytest.org
 - Review existing patterns in this codebase
 - Check root AGENTS.md for project-wide conventions

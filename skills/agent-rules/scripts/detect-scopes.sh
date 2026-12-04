@@ -188,10 +188,11 @@ case "$LANGUAGE" in
         ;;
 
     "python")
-        # Determine Python template: use python-modern if pyproject.toml with ruff/mypy
+        # Determine Python template: use python-modern if pyproject.toml with ruff/mypy/ty
         PYTHON_TEMPLATE="backend-python"
         if [ -f "pyproject.toml" ]; then
-            if grep -q 'ruff' pyproject.toml 2>/dev/null || grep -q 'mypy' pyproject.toml 2>/dev/null; then
+            if grep -q 'ruff' pyproject.toml 2>/dev/null || grep -q 'mypy' pyproject.toml 2>/dev/null \
+                || echo "$PROJECT_INFO" | jq -e '.quality_tools | index("ty")' >/dev/null; then
                 PYTHON_TEMPLATE="python-modern"
             fi
         fi

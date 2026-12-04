@@ -9,6 +9,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091  # the pre-commit hook runs shellcheck without
 # -x, so it cannot follow this source no matter how the path is written.
 source "$SCRIPT_DIR/lib/config-root.sh"
+# shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/python-tools.sh"
 
 PROJECT_DIR="${1:-.}"
 cd "$PROJECT_DIR"
@@ -248,29 +250,34 @@ extract_from_composer_json() {
     fi
 }
 
-# Extract from pyproject.toml
+# Extract from pyproject.toml (and ty.toml, which configures ty without one)
 extract_from_pyproject() {
-    [ ! -f "pyproject.toml" ] && return 0
+    if [ -f "pyproject.toml" ]; then
+        # Check for ruff
+        if grep -q '\[tool.ruff\]' pyproject.toml; then
+            LINT_CMD="ruff check ."
+            FORMAT_CMD="ruff format ."
+        fi
 
-    # Check for ruff
-    if grep -q '\[tool.ruff\]' pyproject.toml; then
-        LINT_CMD="ruff check ."
-        FORMAT_CMD="ruff format ."
+        # Check for black
+        if grep -q 'black' pyproject.toml; then
+            FORMAT_CMD="black ."
+        fi
+
+        # Check for mypy
+        if grep -q 'mypy' pyproject.toml; then
+            TYPECHECK_CMD="mypy ."
+        fi
+
+        # Check for pytest
+        if grep -q 'pytest' pyproject.toml; then
+            TEST_CMD="pytest"
+        fi
     fi
 
-    # Check for black
-    if grep -q 'black' pyproject.toml; then
-        FORMAT_CMD="black ."
-    fi
-
-    # Check for mypy
-    if grep -q 'mypy' pyproject.toml; then
-        TYPECHECK_CMD="mypy ."
-    fi
-
-    # Check for pytest
-    if grep -q 'pytest' pyproject.toml; then
-        TEST_CMD="pytest"
+    # Check for ty; it wins over mypy when a project configures both
+    if python_ty_configured .; then
+        TYPECHECK_CMD="ty check"
     fi
 }
 

@@ -99,6 +99,7 @@ expect 'sort -o out README.md' reject
 expect 'grep -n TODO README.md' allow
 expect 'cat README.md' allow
 expect 'jq . package.json' allow
+expect 'ty check' allow                       # ty, Astral's Python type checker
 expect 'ls -la' allow
 pass "is_safe_command judges git and docker by their arguments and leaves out inspection tools that run programs"
 

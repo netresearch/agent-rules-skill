@@ -1588,7 +1588,7 @@ else
 
         # Try to extract commands from scope directory (for monorepos)
         SCOPE_COMMANDS=""
-        if [ -f "$SCOPE_PATH/package.json" ] || [ -f "$SCOPE_PATH/composer.json" ] || [ -f "$SCOPE_PATH/pyproject.toml" ] || [ -f "$SCOPE_PATH/go.mod" ]; then
+        if [ -f "$SCOPE_PATH/package.json" ] || [ -f "$SCOPE_PATH/composer.json" ] || [ -f "$SCOPE_PATH/pyproject.toml" ] || [ -f "$SCOPE_PATH/ty.toml" ] || [ -f "$SCOPE_PATH/go.mod" ]; then
             SCOPE_COMMANDS=$("$SCRIPT_DIR/extract-commands.sh" "$SCOPE_PATH" 2>/dev/null || echo '')
             log "Found scope-local config in $SCOPE_PATH"
         fi
@@ -2438,22 +2438,26 @@ else
                 scope_vars[PACKAGE_MANAGER]="$BUILD_TOOL"
                 scope_vars[ENV_VARS]="See .env or .env.example"
 
-                # Extract commands from detected commands
-                scope_vars[INSTALL_CMD]=$(echo "$COMMANDS" | jq -r '.install // empty')
-                scope_vars[LINT_CMD]=$(echo "$COMMANDS" | jq -r '.lint // empty')
-                scope_vars[FORMAT_CMD]=$(echo "$COMMANDS" | jq -r '.format // empty')
-                scope_vars[TEST_CMD]=$(echo "$COMMANDS" | jq -r '.test // empty')
-                scope_vars[TYPECHECK_CMD]=$(echo "$COMMANDS" | jq -r '.typecheck // empty')
-                scope_vars[BUILD_CMD]=$(echo "$COMMANDS" | jq -r '.build // empty')
+                # Commands of this scope; SCOPE_COMMANDS falls back to the root commands
+                scope_vars[INSTALL_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.install // empty')
+                scope_vars[LINT_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.lint // empty')
+                scope_vars[FORMAT_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.format // empty')
+                scope_vars[TEST_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.test // empty')
+                scope_vars[TYPECHECK_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.typecheck // empty')
+                scope_vars[BUILD_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.build // empty')
 
-                # Set ruff/mypy-aware defaults
+                # Set ruff/mypy/ty-aware defaults; ty wins when it is configured
+                PY_TYPECHECK="mypy ."
+                if echo "$PROJECT_INFO" | jq -e '.quality_tools | index("ty")' >/dev/null; then
+                    PY_TYPECHECK="ty check"
+                fi
                 case "$BUILD_TOOL" in
                     "poetry")
                         [ -z "${scope_vars[INSTALL_CMD]}" ] && scope_vars[INSTALL_CMD]="poetry install"
                         [ -z "${scope_vars[LINT_CMD]}" ] && scope_vars[LINT_CMD]="poetry run ruff check ."
                         [ -z "${scope_vars[FORMAT_CMD]}" ] && scope_vars[FORMAT_CMD]="poetry run ruff format ."
                         [ -z "${scope_vars[TEST_CMD]}" ] && scope_vars[TEST_CMD]="poetry run pytest"
-                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="poetry run mypy ."
+                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="poetry run $PY_TYPECHECK"
                         scope_vars[VENV_CMD]="poetry shell"
                         ;;
                     "uv")
@@ -2461,7 +2465,7 @@ else
                         [ -z "${scope_vars[LINT_CMD]}" ] && scope_vars[LINT_CMD]="uv run ruff check ."
                         [ -z "${scope_vars[FORMAT_CMD]}" ] && scope_vars[FORMAT_CMD]="uv run ruff format ."
                         [ -z "${scope_vars[TEST_CMD]}" ] && scope_vars[TEST_CMD]="uv run pytest"
-                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="uv run mypy ."
+                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="uv run $PY_TYPECHECK"
                         scope_vars[VENV_CMD]="Managed by uv (auto-creates .venv)"
                         ;;
                     "hatch")
@@ -2476,7 +2480,7 @@ else
                         [ -z "${scope_vars[LINT_CMD]}" ] && scope_vars[LINT_CMD]="ruff check ."
                         [ -z "${scope_vars[FORMAT_CMD]}" ] && scope_vars[FORMAT_CMD]="ruff format ."
                         [ -z "${scope_vars[TEST_CMD]}" ] && scope_vars[TEST_CMD]="pytest"
-                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="mypy ."
+                        [ -z "${scope_vars[TYPECHECK_CMD]}" ] && scope_vars[TYPECHECK_CMD]="$PY_TYPECHECK"
                         scope_vars[VENV_CMD]="python -m venv .venv && source .venv/bin/activate"
                         ;;
                 esac
@@ -2495,8 +2499,16 @@ else
                     scope_vars[RUFF_CHECK_LINE]="| \`${scope_vars[LINT_CMD]}\` | Lint (ruff) | ~5s |"
                 [ -n "${scope_vars[FORMAT_CMD]:-}" ] && \
                     scope_vars[RUFF_FORMAT_LINE]="| \`${scope_vars[FORMAT_CMD]} --check\` | Format check | ~3s |"
+                # The label names the checker the command actually runs
+                case "${scope_vars[TYPECHECK_CMD]:-}" in
+                    "ty check"*|*" ty check"*) PY_TYPECHECK_LABEL="Type check (ty)" ;;
+                    *mypy*) PY_TYPECHECK_LABEL="Type check (mypy)" ;;
+                    *) PY_TYPECHECK_LABEL="Type check" ;;
+                esac
                 [ -n "${scope_vars[TYPECHECK_CMD]:-}" ] && \
-                    scope_vars[MYPY_LINE]="| \`${scope_vars[TYPECHECK_CMD]}\` | Type check (mypy) | ~15s |"
+                    scope_vars[MYPY_LINE]="| \`${scope_vars[TYPECHECK_CMD]}\` | $PY_TYPECHECK_LABEL | ~15s |"
+                [ -n "${scope_vars[TYPECHECK_CMD]:-}" ] && \
+                    scope_vars[TYPECHECK_CHECKLIST_LINE]="- [ ] \`${scope_vars[TYPECHECK_CMD]}\` passes (no type errors)"
                 [ -n "${scope_vars[TEST_CMD]:-}" ] && \
                     scope_vars[PYTEST_LINE]="| \`${scope_vars[TEST_CMD]}\` | Run tests | ~30s |"
                 [ -n "${scope_vars[TEST_CMD]:-}" ] && \

@@ -236,7 +236,7 @@ parse_github_actions() {
         for cfg in .php-cs-fixer.php .php-cs-fixer.dist.php phpstan.neon phpstan.neon.dist phpstan.dist.neon \
                    .eslintrc .eslintrc.js .eslintrc.json eslint.config.js eslint.config.mjs \
                    .golangci.yml .golangci.yaml .prettierrc .prettierrc.json \
-                   ruff.toml .flake8 .pylintrc mypy.ini .mypy.ini \
+                   ruff.toml .flake8 .pylintrc mypy.ini .mypy.ini ty.toml \
                    .markdownlint.json .markdownlint-cli2.jsonc .yamllint.yml; do
             if [[ -f "$cfg" ]]; then
                 collect_unique linter_configs "$cfg"

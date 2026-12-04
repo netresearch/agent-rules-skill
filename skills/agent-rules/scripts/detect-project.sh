@@ -9,6 +9,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091  # pre-commit runs shellcheck without -x, so
 # it cannot follow this source however the path is written.
 source "$SCRIPT_DIR/lib/config-root.sh"
+# shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/python-tools.sh"
 
 PROJECT_DIR="${1:-.}"
 cd "$PROJECT_DIR"
@@ -241,6 +243,7 @@ detect_language() {
         grep -q 'ruff' pyproject.toml 2>/dev/null && QUALITY_TOOLS+=("ruff")
         grep -q 'black' pyproject.toml 2>/dev/null && QUALITY_TOOLS+=("black")
         grep -q 'mypy' pyproject.toml 2>/dev/null && QUALITY_TOOLS+=("mypy")
+        if python_ty_configured .; then QUALITY_TOOLS+=("ty"); fi
         grep -q 'pytest' pyproject.toml 2>/dev/null && TEST_FRAMEWORK="pytest"
     fi
 
