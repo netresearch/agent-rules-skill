@@ -1588,7 +1588,7 @@ else
 
         # Try to extract commands from scope directory (for monorepos)
         SCOPE_COMMANDS=""
-        if [ -f "$SCOPE_PATH/package.json" ] || [ -f "$SCOPE_PATH/composer.json" ] || [ -f "$SCOPE_PATH/pyproject.toml" ] || [ -f "$SCOPE_PATH/go.mod" ]; then
+        if [ -f "$SCOPE_PATH/package.json" ] || [ -f "$SCOPE_PATH/composer.json" ] || [ -f "$SCOPE_PATH/pyproject.toml" ] || [ -f "$SCOPE_PATH/ty.toml" ] || [ -f "$SCOPE_PATH/go.mod" ]; then
             SCOPE_COMMANDS=$("$SCRIPT_DIR/extract-commands.sh" "$SCOPE_PATH" 2>/dev/null || echo '')
             log "Found scope-local config in $SCOPE_PATH"
         fi
@@ -2438,13 +2438,13 @@ else
                 scope_vars[PACKAGE_MANAGER]="$BUILD_TOOL"
                 scope_vars[ENV_VARS]="See .env or .env.example"
 
-                # Extract commands from detected commands
-                scope_vars[INSTALL_CMD]=$(echo "$COMMANDS" | jq -r '.install // empty')
-                scope_vars[LINT_CMD]=$(echo "$COMMANDS" | jq -r '.lint // empty')
-                scope_vars[FORMAT_CMD]=$(echo "$COMMANDS" | jq -r '.format // empty')
-                scope_vars[TEST_CMD]=$(echo "$COMMANDS" | jq -r '.test // empty')
-                scope_vars[TYPECHECK_CMD]=$(echo "$COMMANDS" | jq -r '.typecheck // empty')
-                scope_vars[BUILD_CMD]=$(echo "$COMMANDS" | jq -r '.build // empty')
+                # Commands of this scope; SCOPE_COMMANDS falls back to the root commands
+                scope_vars[INSTALL_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.install // empty')
+                scope_vars[LINT_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.lint // empty')
+                scope_vars[FORMAT_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.format // empty')
+                scope_vars[TEST_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.test // empty')
+                scope_vars[TYPECHECK_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.typecheck // empty')
+                scope_vars[BUILD_CMD]=$(echo "$SCOPE_COMMANDS" | jq -r '.build // empty')
 
                 # Set ruff/mypy/ty-aware defaults; ty wins when it is configured
                 PY_TYPECHECK="mypy ."

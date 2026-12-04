@@ -66,7 +66,7 @@ All tool config lives in `pyproject.toml` -- no `setup.cfg`, `setup.py`, `tox.in
 
 ### Type hints (mypy or ty)
 - All functions must have type annotations (parameters + return)
-- Use `mypy --strict` or configure strictness in `pyproject.toml`
+- With mypy: `mypy --strict`, or configure strictness in `pyproject.toml` under `[tool.mypy]`
 - With ty (Astral's type checker, an alternative to mypy): `ty check`, configured in `[tool.ty]` or `ty.toml`
 - Modern syntax: `str | None` not `Optional[str]`, `list[int]` not `List[int]`
 - Use `typing.TypeAlias` for complex types

@@ -113,6 +113,29 @@ bash "$SCRIPTS_DIR/extract-quality-configs.sh" "$WORK/near-miss" 2>/dev/null \
     && fail "extract-quality-configs.sh listed ty for a project without ty"
 pass "'type', 'pretty', 'typer', 'pytype', 'types-*' and [tool.typos] do not count as ty"
 
+# --- Negative fixtures: a key or a value that reads "ty" but declares no dependency
+fixture unrelated-key '[project]
+name = "acme"
+
+[tool.other]
+ty = "label"'
+fixture unrelated-value '[project]
+name = "acme"
+description = "ty"'
+for fx in unrelated-key unrelated-value; do
+    python_ty_configured "$WORK/$fx" && fail "python_ty_configured reported ty for fixture '$fx'"
+    got=$(typecheck_of "$WORK/$fx")
+    [ "$got" = "mypy ." ] || fail "$fx typecheck: expected the default 'mypy .', got '$got'"
+done
+pass "a key 'ty' in another table and the value \"ty\" do not count as ty"
+
+# --- ty.toml without pyproject.toml still selects ty
+mkdir -p "$WORK/ty-toml-only"
+printf '[rules]\npossibly-unresolved-reference = "warn"\n' > "$WORK/ty-toml-only/ty.toml"
+got=$(typecheck_of "$WORK/ty-toml-only")
+[ "$got" = "ty check" ] || fail "ty.toml-only typecheck: expected 'ty check', got '$got'"
+pass "a ty.toml without pyproject.toml gives 'ty check'"
+
 # --- mypy only: unchanged
 fixture mypy-only '[project]
 name = "acme"
@@ -203,6 +226,24 @@ grep -qF '| `mypy .` | Type check (mypy) |' "$FX/src/AGENTS.md" \
 grep -qF -- '- [ ] `mypy .` passes (no type errors)' "$FX/src/AGENTS.md" \
     || fail "mypy project lost its mypy checklist line"
 pass "a mypy project keeps the mypy label and checklist line"
+
+# Scope-local configuration wins: the root configures only ty, src/ configures mypy.
+FX="$WORK/e2e-scope"
+fixture e2e-scope '[project]
+name = "acme"
+requires-python = ">=3.12"
+
+[tool.ty]'
+mkdir -p "$FX/src"
+printf '[project]\nname = "acme-src"\n\n[tool.mypy]\nstrict = true\n' > "$FX/src/pyproject.toml"
+for i in 1 2 3 4 5 6; do printf 'X = %d\n' "$i" > "$FX/src/m$i.py"; done
+git -C "$FX" init -q
+bash "$SCRIPTS_DIR/generate-agents.sh" "$FX" >/dev/null 2>&1 || fail "generate-agents.sh errored (scope)"
+[ -f "$FX/src/AGENTS.md" ] || fail "no scoped src/AGENTS.md was generated (scope)"
+# shellcheck disable=SC2016  # literal backticks of the Markdown, not a substitution
+grep -qF '| `mypy .` | Type check (mypy) |' "$FX/src/AGENTS.md" \
+    || fail "scope-local mypy lost to the root's ty: $(grep -n 'Type check' "$FX/src/AGENTS.md")"
+pass "a scope with its own mypy configuration keeps 'mypy .' under a ty-only root"
 
 echo ""
 echo "All ty detection tests passed."
