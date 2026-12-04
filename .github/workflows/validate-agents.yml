@@ -15,6 +15,6 @@ jobs:
   validate:
     permissions:
       contents: read
-    uses: netresearch/skill-repo-skill/.github/workflows/validate-agents.yml@main
+    uses: lufox-digital/skill-repo-skill/.github/workflows/validate-agents.yml@main
     with:
       scripts-path: 'skills/agent-rules/scripts'
