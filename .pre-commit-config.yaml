@@ -61,3 +61,13 @@ repos:
     rev: v0.11.0.1
     hooks:
       - id: shellcheck
+
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty type check (same command as the shared validate workflow)
+        # ty@latest: uvx would otherwise use an older ty installed with `uv tool install`.
+        entry: env -u VIRTUAL_ENV uvx ty@latest check --exclude .skill-repo-tools
+        language: system
+        pass_filenames: false
+        types: [python]
